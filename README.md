@@ -16,7 +16,7 @@ Whether you are a beginner looking for a quick meal or a home cook wanting to tr
 
 Under the hood, the app is a two-phase pipeline wrapped in a single Streamlit interface. Phase 1 uses Gemini's multimodal vision to read a photo and produce an *editable* ingredient list. Phase 2 feeds that list, together with the user's preferences, into a LangChain ReAct agent that writes the recipe and keeps chatting with you to refine it. The detected ingredient list and the recipes can be generated in both **English** and **Indonesian** (the buttons and labels of the app itself are written in English), and every recipe can be downloaded as a `.txt` file.
 
-> 🔗 **Try it live:** [ai-recipe-generator on Streamlit Cloud](https://ai-recipe-generator-6fajjxbnjpb2dcnqjvvvvy.streamlit.app/). You will need your own Google Gemini API key.
+> 🔗 **Try it live:** [ai-recipe-generator on Streamlit Cloud](https://ai-recipe-generator-ai.streamlit.app/). You will need your own Google Gemini API key.
 
 ### ✨ At a Glance
 * 📸 **Photo to ingredients.** Upload an image or snap one with your camera, and Gemini Vision lists what it sees.
