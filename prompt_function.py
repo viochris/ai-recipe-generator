@@ -1,5 +1,13 @@
+# ==============================================================================
+# 0. REQUIRED LIBRARIES & DEPENDENCIES
+# ==============================================================================
 from typing import List
 
+
+# ==============================================================================
+# 1. FLAVOR PROFILE PROMPT GENERATOR
+# ==============================================================================
+# Map selected dominant flavor profiles to structured culinary instructions
 def prompt_for_dominant_flavors(flavors: List[str]):
     flavor_prompts = {
         "Savory": """
@@ -63,6 +71,11 @@ def prompt_for_dominant_flavors(flavors: List[str]):
     
     return "\n".join([flavor_prompts[flavor] for flavor in flavors])
 
+
+# ==============================================================================
+# 2. COOKING METHOD PROMPT GENERATOR
+# ==============================================================================
+# Map the selected cooking technique to specific preparation directives
 def prompt_for_cook_method(method: str):
     cooking_method_prompts = {
         "Surprise Me (Any Method)": """COOKING METHOD STRATEGY: CHEF'S CHOICE. 
@@ -113,6 +126,11 @@ def prompt_for_cook_method(method: str):
 
     return cooking_method_prompts[method]
 
+
+# ==============================================================================
+# 3. EXTRA INGREDIENTS CONSTRAINT GENERATOR
+# ==============================================================================
+# Generate ingredient flexibility rules based on user permission
 def prompt_for_extra_ingredients(allow: bool):
     """
     Generates ingredient constraints based on user permission.
@@ -130,6 +148,11 @@ def prompt_for_extra_ingredients(allow: bool):
             "Exception: Basic seasoning (salt, pepper, water) is allowed."
         )
 
+
+# ==============================================================================
+# 4. DIETARY PREFERENCE PROMPT GENERATOR
+# ==============================================================================
+# Generate nutritional and dietary constraint instructions
 def prompt_for_healthier_food(healthy: bool):
     """
     Generates dietary constraint instructions based on user preference.
@@ -148,6 +171,10 @@ def prompt_for_healthier_food(healthy: bool):
         )
 
 
+# ==============================================================================
+# 5. MASTER SYSTEM PROMPT ASSEMBLER
+# ==============================================================================
+# Combine all culinary constraints and formatting rules into the final system prompt
 def prompt_for_recipe_type(
     languages: str,
     current_ingredients: str, 
@@ -170,8 +197,8 @@ def prompt_for_recipe_type(
         LANGUAGE & FORMATTING RULES (STRICT):
         1. **Target Language**: The user has selected: **{languages}**.
         2. **Translate Everything**: You MUST translate ALL headers, labels, and content into **{languages}**.
-           - Example: If Indonesian, use "Bahan-bahan" instead of "Ingredients".
-           - Example: If Indonesian, use "Instruksi" instead of "Instructions".
+          - Example: If Indonesian, use "Bahan-bahan" instead of "Ingredients".
+          - Example: If Indonesian, use "Instruksi" instead of "Instructions".
         3. **No Preamble**: Start directly with the Recipe Name.
 
         ---
