@@ -150,7 +150,7 @@ if st.session_state["api_key"]:
     Do not include any introductory text, explanations, or concluding remarks.
     Make your answer strictly in {languages} Languages.
     """
-    model_id = 'gemini-2.5-flash'
+    model_id = 'gemini-3.5-flash'
 
     client = genai.Client(api_key=st.session_state["api_key"])
 else:
@@ -354,7 +354,7 @@ with generate:
         try:
             # Initialize the Google Gemini LLM
             llm = ChatGoogleGenerativeAI(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash",
                 google_api_key=st.session_state["api_key"],
                 temperature=0.7,
                 verbose=True
