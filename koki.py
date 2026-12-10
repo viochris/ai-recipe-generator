@@ -23,7 +23,6 @@ from langchain.agents import AgentExecutor, create_react_agent
 from langchain_community.tools import DuckDuckGoSearchRun
 from langchain.memory import ConversationSummaryMemory
 from langsmith import Client as LangSmithClient
-from langchain import hub
 
 
 # ==============================================================================
